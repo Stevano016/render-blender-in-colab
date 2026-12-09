@@ -1,0 +1,13 @@
+# File Blender dan hasil render tidak disimpan di repo (terlalu besar)
+*.blend
+*.blend1
+*.png
+*.mp4
+*.fbx
+*.glb
+hasil_render/
+assets/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/

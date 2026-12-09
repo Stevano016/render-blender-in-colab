@@ -1,0 +1,95 @@
+# Render Blender di Google Colab
+
+Render animasi Blender dengan GPU Google Colab, langsung dari browser. Cocok untuk laptop yang tidak sanggup merender sendiri.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Stevano016/render-blender-in-colab/blob/main/render_blender_colab.ipynb)
+
+Notebook ini hanya punya satu sel kode. Isi beberapa pengaturan di bagian atas, jalankan, dan frame PNG beserta video MP4 tersimpan di Google Drive.
+
+## Kenapa dibuat
+
+Scene tugas saya (perumahan 3D, sekitar 19,2 juta poligon) membuat laptop crash setiap kali dirender. Targetnya 500 frame Full HD dengan Cycles, jadi rendernya dipindah ke Colab. Masalah berikutnya: sesi Colab bisa terputus kapan saja. Notebook ini dibuat supaya render yang terputus cukup dijalankan ulang.
+
+## Fitur
+
+- **Bisa dilanjutkan.** Sebelum merender, script mengecek frame mana yang sudah utuh di Drive. Hanya frame yang belum ada yang dirender.
+- **Hasil langsung ke Google Drive.** Tiap frame yang selesai disalin ke Drive saat itu juga, jadi tidak hilang kalau sesi mati.
+- **Progres per frame.** Tampil frame ke berapa, detik per frame, dan perkiraan sisa waktu.
+- **OptiX, lalu CUDA.** Kalau OptiX tidak bisa dipakai, script otomatis mencoba CUDA.
+- **Video otomatis.** Setelah semua frame lengkap, frame digabung jadi MP4 dengan ffmpeg.
+- **Batas waktu opsional.** Script bisa berhenti rapi setelah sekian jam.
+
+## Cara pakai
+
+1. **Pack tekstur** di Blender: `File > External Data > Pack Resources`, lalu simpan. Tanpa ini tekstur jadi pink di komputer lain.
+2. **Upload** file `.blend` ke sebuah folder di Google Drive.
+3. **Buka notebook** lewat tombol *Open in Colab* di atas.
+4. **Pilih GPU**: `Runtime > Change runtime type > T4 GPU`.
+5. **Isi Bagian 1** di sel kode (lihat tabel di bawah), lalu jalankan selnya.
+
+Saat pertama dijalankan, Colab meminta izin akses Google Drive.
+
+## Pengaturan (Bagian 1)
+
+| Pengaturan | Isi | Keterangan |
+|---|---|---|
+| `NAMA_FILE` | wajib | Nama file `.blend`, persis termasuk huruf besar-kecil |
+| `FOLDER_DRIVE` | wajib | Folder di Google Drive tempat file berada |
+| `VERSI_BLENDER` | wajib | Sama dengan Blender di laptop, atau lebih baru. Contoh `"4.2.3"`, `"5.2.2"` |
+| `FOLDER_HASIL` | opsional | Nama subfolder untuk frame PNG |
+| `FRAME_AWAL`, `FRAME_AKHIR` | opsional | Rentang frame |
+| `LEBAR`, `TINGGI` | opsional | Resolusi |
+| `SAMPLES` | opsional | Makin besar makin halus, tapi makin lama |
+| `DENOISE` | opsional | `True` untuk menghilangkan bintik |
+| `MESIN` | opsional | `"CYCLES"` disarankan. EEVEE sering gagal di Colab karena tidak ada layar |
+| `FPS_VIDEO`, `BUAT_VIDEO` | opsional | Pengaturan video akhir |
+| `BATAS_JAM` | opsional | `0` berarti tanpa batas |
+
+Nilai `None` berarti "ikut pengaturan di file `.blend`".
+
+## Hasil di Google Drive
+
+```
+Folder kamu/
+  projek_saya.blend      <- kamu upload
+  projek_saya.mp4        <- dibuat script
+  hasil_render/          <- dibuat script
+    frame_0001.png
+    frame_0002.png
+    ...
+```
+
+## Melanjutkan render yang terputus
+
+Jalankan sel yang sama lagi, hari itu atau besoknya. Script menghitung frame yang belum ada dan meneruskan dari sana.
+
+## Angka dari proyek saya
+
+Scene perumahan, 500 frame, 1920×1080, 320 sample, 30 fps:
+
+| GPU | Waktu per frame |
+|---|---|
+| T4 (Colab gratis) | sekitar 100 detik |
+| L4 (Colab Pro) | sekitar 32 detik |
+
+Angka ini hanya gambaran. Waktu render sangat bergantung pada scene, resolusi, dan jumlah sample.
+
+## Kendala umum
+
+| Kendala | Solusi |
+|---|---|
+| Tekstur pink | Pack tekstur ke file `.blend` sebelum upload |
+| Sesi Colab terputus | Jalankan ulang sel yang sama |
+| "No backend with GPU available" | GPU gratis sedang penuh. Coba lagi nanti; siang hari WIB biasanya lebih longgar |
+| File `.blend` tidak terbuka | Samakan `VERSI_BLENDER` dengan Blender di laptop |
+| File tidak ditemukan | Cek `NAMA_FILE` dan `FOLDER_DRIVE` |
+
+## Tips
+
+- Tes 1 sampai 5 frame dulu sebelum render penuh.
+- Mulai dari samples kecil, lalu naikkan kalau hasilnya masih berbintik.
+- Biarkan tab Colab terbuka selama render.
+
+## Lisensi
+
+[MIT](LICENSE). Bebas dipakai dan diubah.
