@@ -44,6 +44,7 @@ Saat pertama dijalankan, Colab meminta izin akses Google Drive.
 | `MESIN` | opsional | `"CYCLES"` disarankan. EEVEE sering gagal di Colab karena tidak ada layar |
 | `FPS_VIDEO`, `BUAT_VIDEO` | opsional | Pengaturan video akhir |
 | `BATAS_JAM` | opsional | `0` berarti tanpa batas |
+| `CATAT_WAKTU` | opsional | `True` untuk mencatat waktu tiap frame dan tiap sesi ke CSV |
 
 Nilai `None` berarti "ikut pengaturan di file `.blend`".
 
@@ -57,7 +58,27 @@ Folder kamu/
     frame_0001.png
     frame_0002.png
     ...
+    log_frame.csv        <- catatan waktu tiap frame (kalau CATAT_WAKTU = True)
+    log_sesi.csv         <- catatan tiap sesi Colab
 ```
+
+## Catatan waktu (CSV)
+
+Kalau `CATAT_WAKTU = True`, script mencatat data render ke dua file CSV di folder hasil. Tiap sesi menambah baris dan catatan lama tidak dihapus, jadi data dari beberapa sesi (misalnya akun gratis dan Pro) terkumpul di satu file. Kolom `sesi` membedakan tiap kali sel dijalankan. Waktu ditulis dalam UTC.
+
+`log_frame.csv`, satu baris per frame:
+
+| Kolom | Isi |
+|---|---|
+| `gpu`, `device`, `versi_blender` | GPU Colab (mis. Tesla T4), `OPTIX` atau `CUDA`, versi Blender |
+| `mesin`, `lebar`, `tinggi`, `samples` | Pengaturan yang benar-benar dipakai saat render (sudah termasuk persentase resolusi) |
+| `dtk_render_blender` | Waktu render frame menurut Blender sendiri (baris `Time:`) |
+| `dtk_simpan_blender` | Waktu Blender menyimpan PNG |
+| `dtk_dinding` | Waktu nyata sejak frame sebelumnya. Untuk frame pertama tiap rentang, angka ini juga mencakup waktu Blender membuka file dan menyiapkan scene |
+| `dtk_salin_drive` | Waktu menyalin PNG ke Google Drive |
+| `memori_puncak_mb` | Memori puncak proses Blender sejauh ini (dari laporan Cycles), dalam MB |
+
+`log_sesi.csv` berisi baris `mulai` dan `akhir` untuk tiap sesi: frame yang sudah ada saat mulai, frame yang dirender, sebab berhenti (`selesai`, `batas waktu`, `dihentikan`, `gagal`), waktu persiapan (mount Drive, unduh Blender, salin file), dan total waktu. Sesi yang punya baris `mulai` tetapi tidak punya baris `akhir` berarti diputus Colab di tengah jalan.
 
 ## Melanjutkan render yang terputus
 
