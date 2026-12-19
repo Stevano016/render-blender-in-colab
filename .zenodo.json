@@ -1,0 +1,22 @@
+{
+  "title": "Render Blender di Google Colab",
+  "upload_type": "software",
+  "description": "Notebook Google Colab untuk merender animasi Blender Cycles dengan GPU Colab secara headless. Render bisa dilanjutkan setelah sesi terputus: frame yang PNG-nya sudah utuh (tanda PNG dan IEND) di Google Drive dilewati, setiap frame disalin ke Drive secara atomik, OptiX dengan cadangan CUDA, penggabungan frame menjadi MP4, dan pencatatan waktu render per frame dan per sesi ke CSV. Disertai notebook alat uji untuk merusak frame, memeriksa integritas, dan memulihkan frame dalam eksperimen pemulihan sesi.",
+  "creators": [
+    {
+      "name": "Al'fandi, Stevano Wahyu"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Blender",
+    "Google Colab",
+    "Cycles",
+    "GPU rendering",
+    "OptiX",
+    "CUDA",
+    "checkpoint restart",
+    "file integrity",
+    "render farm"
+  ]
+}

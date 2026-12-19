@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Render Blender di Google Colab"
+type: software
+authors:
+  - family-names: "Al'fandi"
+    given-names: "Stevano Wahyu"
+    alias: "Stevano016"
+repository-code: "https://github.com/Stevano016/render-blender-in-colab"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+abstract: "Single-cell Google Colab notebook for rendering Blender Cycles animations on Colab GPUs, resuming after a disconnected session without re-rendering frames whose PNG files are intact, with atomic copy to Google Drive and per-frame timing logs. Includes a companion notebook for frame-integrity experiments."
+keywords:
+  - Blender
+  - Google Colab
+  - Cycles
+  - GPU rendering
+  - OptiX
+  - CUDA
+  - checkpoint restart
+  - file integrity

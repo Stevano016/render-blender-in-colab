@@ -47,6 +47,8 @@ Saat pertama dijalankan, Colab meminta izin akses Google Drive.
 | `CATAT_WAKTU` | opsional | `True` untuk mencatat waktu tiap frame dan tiap sesi ke CSV |
 | `LABEL_UJI` | opsional | Penanda jalan uji di kolom `label_uji` CSV. `None` = pakai nama `FOLDER_HASIL` |
 | `PAKSA_DEVICE` | opsional | `None` = OptiX, pindah ke CUDA kalau gagal. `"OPTIX"` atau `"CUDA"` = hanya device itu. `"CPU"` = render dengan CPU, boleh di runtime tanpa GPU |
+| `MODE_UJI` | penelitian | `None` = normal (frame dianggap jadi hanya kalau PNG-nya utuh). `"tanpa_cek_utuh"` = cukup file-nya ada. `"blender_overwrite"` = Blender menulis langsung ke Drive dengan Overwrite dimatikan. Dua yang terakhir hanya untuk pembanding |
+| `PUTUS_DETIK` | penelitian | Matikan sesi paksa (Blender dan kernel) setelah N detik, untuk menguji pemulihan. `None` = tidak |
 
 Nilai `None` berarti "ikut pengaturan di file `.blend`".
 
@@ -85,6 +87,16 @@ Kalau `CATAT_WAKTU = True`, script mencatat data render ke dua file CSV di folde
 ## Melanjutkan render yang terputus
 
 Jalankan sel yang sama lagi, hari itu atau besoknya. Script menghitung frame yang belum ada dan meneruskan dari sana.
+
+## Alat uji integritas (penelitian)
+
+`alat_uji_integritas.ipynb` dipakai bersama notebook render untuk menguji keandalan saat sesi putus. Tidak perlu GPU.
+
+| `AKSI` | Yang dilakukan | Dicatat ke |
+|---|---|---|
+| `"rusakkan"` | Memotong `JUMLAH_RUSAK` frame utuh (pilihan acak dengan `BENIH` tetap) jadi `SISA_PERSEN` persen ukurannya. Frame asli dicadangkan di `_cadangan_injeksi/` | `injeksi.csv` |
+| `"cek"` | Memeriksa setiap frame: ada, tanda PNG dan `IEND`, bisa dibuka utuh, SHA-256 | `cek_integritas.csv` |
+| `"pulihkan"` | Mengembalikan frame asli dari cadangan | — |
 
 ## Angka dari proyek saya
 
