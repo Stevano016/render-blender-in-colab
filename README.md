@@ -45,6 +45,8 @@ Saat pertama dijalankan, Colab meminta izin akses Google Drive.
 | `FPS_VIDEO`, `BUAT_VIDEO` | opsional | Pengaturan video akhir |
 | `BATAS_JAM` | opsional | `0` berarti tanpa batas |
 | `CATAT_WAKTU` | opsional | `True` untuk mencatat waktu tiap frame dan tiap sesi ke CSV |
+| `LABEL_UJI` | opsional | Penanda jalan uji di kolom `label_uji` CSV. `None` = pakai nama `FOLDER_HASIL` |
+| `PAKSA_DEVICE` | opsional | `None` = OptiX, pindah ke CUDA kalau gagal. `"OPTIX"` atau `"CUDA"` = hanya device itu. `"CPU"` = render dengan CPU, boleh di runtime tanpa GPU |
 
 Nilai `None` berarti "ikut pengaturan di file `.blend`".
 
@@ -64,13 +66,13 @@ Folder kamu/
 
 ## Catatan waktu (CSV)
 
-Kalau `CATAT_WAKTU = True`, script mencatat data render ke dua file CSV di folder hasil. Tiap sesi menambah baris dan catatan lama tidak dihapus, jadi data dari beberapa sesi (misalnya akun gratis dan Pro) terkumpul di satu file. Kolom `sesi` membedakan tiap kali sel dijalankan. Waktu ditulis dalam UTC.
+Kalau `CATAT_WAKTU = True`, script mencatat data render ke dua file CSV di folder hasil. Tiap sesi menambah baris dan catatan lama tidak dihapus, jadi data dari beberapa sesi (misalnya akun gratis dan Pro) terkumpul di satu file. Kolom `label_uji` berisi `LABEL_UJI` (atau nama folder hasil), dan kolom `sesi` membedakan tiap kali sel dijalankan. Kalau folder hasil berisi CSV dari notebook versi lama dengan kolom berbeda, file lama itu diganti nama menjadi `log_..._lama_<sesi>.csv` dan dibuat file baru. Waktu ditulis dalam UTC.
 
 `log_frame.csv`, satu baris per frame:
 
 | Kolom | Isi |
 |---|---|
-| `gpu`, `device`, `versi_blender` | GPU Colab (mis. Tesla T4), `OPTIX` atau `CUDA`, versi Blender |
+| `gpu`, `device`, `versi_blender` | GPU Colab (mis. Tesla T4) atau model CPU, `OPTIX`, `CUDA`, atau `CPU`, versi Blender |
 | `mesin`, `lebar`, `tinggi`, `samples` | Pengaturan yang benar-benar dipakai saat render (sudah termasuk persentase resolusi) |
 | `dtk_render_blender` | Waktu render frame menurut Blender sendiri (baris `Time:`) |
 | `dtk_simpan_blender` | Waktu Blender menyimpan PNG |
