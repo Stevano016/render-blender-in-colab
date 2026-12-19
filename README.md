@@ -52,9 +52,9 @@ Nilai `None` berarti "ikut pengaturan di file `.blend`".
 
 ```
 Folder kamu/
-  projek_saya.blend      <- kamu upload
-  projek_saya.mp4        <- dibuat script
-  hasil_render/          <- dibuat script
+  projek_saya.blend               <- kamu upload
+  projek_saya_hasil_render.mp4    <- dibuat script (nama file + nama folder hasil)
+  hasil_render/                   <- dibuat script
     frame_0001.png
     frame_0002.png
     ...
@@ -76,7 +76,7 @@ Kalau `CATAT_WAKTU = True`, script mencatat data render ke dua file CSV di folde
 | `dtk_simpan_blender` | Waktu Blender menyimpan PNG |
 | `dtk_dinding` | Waktu nyata sejak frame sebelumnya. Untuk frame pertama tiap rentang, angka ini juga mencakup waktu Blender membuka file dan menyiapkan scene |
 | `dtk_salin_drive` | Waktu menyalin PNG ke Google Drive |
-| `memori_puncak_mb` | Memori puncak proses Blender sejauh ini (dari laporan Cycles), dalam MB |
+| `memori_puncak_mb` | Memori tertinggi selama frame itu dirender, dari angka `Mem:` yang dilaporkan Cycles, dalam MB |
 
 `log_sesi.csv` berisi baris `mulai` dan `akhir` untuk tiap sesi: frame yang sudah ada saat mulai, frame yang dirender, sebab berhenti (`selesai`, `batas waktu`, `dihentikan`, `gagal`), waktu persiapan (mount Drive, unduh Blender, salin file), dan total waktu. Sesi yang punya baris `mulai` tetapi tidak punya baris `akhir` berarti diputus Colab di tengah jalan.
 
