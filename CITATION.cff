@@ -3,8 +3,8 @@ message: "If you use this software, please cite it as below."
 title: "Render Blender di Google Colab"
 type: software
 authors:
-  - family-names: "Al'fandi"
-    given-names: "Stevano Wahyu"
+  - family-names: "Wahyu"
+    given-names: "Stevano Al'fandi"
     alias: "Stevano016"
 repository-code: "https://github.com/Stevano016/render-blender-in-colab"
 license: MIT
